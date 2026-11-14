@@ -12,4 +12,11 @@ export const profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/kamrul-hasnat-sumit-2740a1236/" },
     { label: "Instagram", href: "https://www.instagram.com/hasnat28__/" },
   ],
+  hobbies: ["Photography", "Gardening", "Chess"],
+  languages: [
+    { language: "Bengali", level: "Mother tongue" },
+    { language: "English", level: "Professional fluency" },
+    { language: "Russian", level: "Professional fluency" },
+    { language: "Hindi", level: "Communication" },
+  ],
 }

@@ -14,73 +14,85 @@ export type Project = {
   features: string[]
   stack: string[]
   github: string
+  /** Separate backend repository, when the API lives in its own repo. */
+  apiGithub?: string
   live?: string
   image?: ProjectImage
-  visual?: "stack-mock"
   flagship?: boolean
 }
 
-// Descriptions, features and stacks come from each repository's README.
+// Descriptions, features and stacks come from each repository's README and package.json.
 export const projects: Project[] = [
   {
-    slug: "bazardor",
-    name: "BazarDor",
-    bengaliName: "বাজার দর",
-    tagline: "Bangladesh daily market price tracker",
+    slug: "nuclear-journal",
+    name: "Nuclear Journal",
+    tagline: "Editorial publishing platform for nuclear science",
     description:
-      "A web application that helps people in Bangladesh check the latest prices of everyday essentials in one place — explore product prices, compare daily price changes, and see which products are becoming more or less expensive.",
+      "A publishing platform for nuclear science, engineering, energy, radiation protection and safety. Qualified writers submit articles, reviewers evaluate them in confidence, and editors make every publication decision — while anyone can read published work without an account.",
     features: [
-      "Daily price tracking with previous-price comparison",
-      "Biggest price increases and decreases at a glance",
-      "Categories from rice and lentils to fish, meat and spices",
-      "Product detail pages with market-wise prices",
-      "Authentication with registration, sign-in and profiles",
+      "Writer → reviewer → editor workflow with role-based permissions",
+      "Rich-text article editor with image uploads",
+      "Server-rendered public pages for search engines",
+      "Email verification and optional Google sign-in",
+      "Separate Express REST API with all permission checks server-side",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "daisyUI", "MongoDB", "Better Auth", "REST API"],
-    github: "https://github.com/hasnat-sumit/bazar-dor-website",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Express", "MongoDB", "Better Auth", "Tiptap", "Cloudinary"],
+    github: "https://github.com/hasnat-sumit/nuclear-journals",
+    live: "https://nuclearjournals.vercel.app",
     image: {
-      src: "/images/projects/bazardor-hero.png",
-      alt: "BazarDor illustration of a basket full of fresh fruit and vegetables",
-      width: 315,
-      height: 263,
+      src: "/images/projects/nuclear-journal.png",
+      alt: "Nuclear Journal homepage with the headline “Advancing Knowledge in Nuclear Science” over a photo of cooling towers",
+      width: 1896,
+      height: 931,
     },
     flagship: true,
   },
   {
-    slug: "fitlog",
-    name: "FitLog",
-    tagline: "Workout library & daily exercise planner",
+    slug: "hisab",
+    name: "Hisab",
+    bengaliName: "হিসাব",
+    tagline: "Personal finance & vehicle cost tracker in Taka",
     description:
-      "A workout tracking application that helps you build consistency, discover exercises and log daily progress — turning intention and action into an accurate record of your fitness journey.",
+      "A mobile-first app for tracking income, expenses and savings in Bangladeshi Taka (৳), plus bikes and cars with their fuel, mileage and running costs — and private storage for vehicle documents. Installable on your phone like a native app.",
     features: [
-      "Exercise library by muscle group, equipment and difficulty",
-      "Daily routine planner — today's plan or save for later",
-      "Estimated calorie burn and duration tracking",
-      "Step-by-step sets, reps and equipment guides",
-      "High-contrast dark-mode UI",
+      "Monthly income, expenses and savings with all-time totals",
+      "Fuel log with reliable and estimated mileage per vehicle",
+      "Cost-per-km and per-vehicle monthly spend",
+      "Private vehicle-document storage on Vercel Blob",
+      "Email and Google sign-in, installable as a PWA",
     ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "daisyUI"],
-    github: "https://github.com/hasnat-sumit/assignment6-fit-log-website",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "MongoDB", "Mongoose", "Better Auth"],
+    github: "https://github.com/hasnat-sumit/hisab",
+    live: "https://hisab-psi-seven.vercel.app",
     image: {
-      src: "/images/projects/fitlog-banner.png",
-      alt: "FitLog illustration of an arm workout on a preacher curl bench",
-      width: 334,
-      height: 334,
+      src: "/images/projects/hisab.png",
+      alt: "Hisab dashboard showing total savings, monthly income, expenses and savings, and two motorbikes with mileage",
+      width: 1887,
+      height: 878,
     },
   },
   {
-    slug: "dev-stack-builder",
-    name: "Dev Stack Builder",
-    tagline: "Compose the right stack for your project",
+    slug: "studio-space",
+    name: "StudioSpace",
+    tagline: "Book creative spaces by the hour",
     description:
-      "A React + TypeScript app where you browse technologies and build a custom tech stack by selecting and deselecting items — selections update live and can be removed one by one.",
+      "A peer-to-peer marketplace for booking photo studios, sound stages, podcast rooms, music suites and art workshops by the hour. One account type means every user can both book studios and list their own.",
     features: [
-      "Toggle technologies in and out of your stack",
-      "Live stack preview as you pick",
-      "Remove any item without resetting the rest",
+      "Search and filter studios by category, price and capacity",
+      "Studio pages with photo carousel, amenities, reviews and availability",
+      "Hourly booking with upfront totals and no double-booking",
+      "Create, update and delete your own listings with photo uploads",
+      "Dashboard with hosting and booking stats, light and dark themes",
     ],
-    stack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-    github: "https://github.com/hasnat-sumit/dev-stack-builder-website",
-    visual: "stack-mock",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Express", "MongoDB", "Better Auth", "zod"],
+    github: "https://github.com/hasnat-sumit/studio-space",
+    apiGithub: "https://github.com/hasnat-sumit/studio-space-server",
+    live: "https://studio-space-sigma.vercel.app",
+    image: {
+      src: "/images/projects/studio-space.png",
+      alt: "StudioSpace homepage with the headline “Find the perfect space for your next big idea” over a photo of a studio loft",
+      width: 1817,
+      height: 937,
+    },
   },
 ]

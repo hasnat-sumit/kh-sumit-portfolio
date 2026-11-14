@@ -6,18 +6,18 @@ const facts = [
   { term: "Current role", detail: "Documentation Engineer at RNPP" },
   { term: "Education", detail: "MEPhI, Moscow — 2022" },
   { term: "Focus", detail: "React, Next.js & TypeScript" },
-  { term: "Also", detail: "Writing & photography" },
+  { term: "Hobbies", detail: profile.hobbies.join(" · ") },
 ]
 
 export function AboutSection() {
   return (
-    <Section className="container mx-auto"
+    <Section
       id="about"
       kicker="About Me"
       title="From nuclear engineering to software"
       description="Hi — I'm Hasnat (Kamrul Hasnat Sumit). Here's the short version of where I've been and where I'm going."
     >
-      <div className="grid gap-10 lg:grid-cols-3 lg:gap-16 container mx-auto">
+      <div className="grid gap-10 lg:grid-cols-3 lg:gap-16">
         <div className="space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg lg:col-span-2">
           <p>
             By day I work as a <strong className="font-semibold text-foreground">Documentation Engineer at the Rooppur Nuclear Power Plant</strong>{" "}
@@ -34,20 +34,35 @@ export function AboutSection() {
             a market-price tracker for Bangladesh, a workout planner, and this portfolio — while working toward a full-time
             role as a <strong className="font-semibold text-foreground">software engineer</strong>.
           </p>
-          <p>Outside the screen, you&apos;ll find me writing or out with a camera.</p>
+          <p>
+            Outside the screen, you&apos;ll find me writing, tending the garden, behind a camera — or over a chessboard.
+          </p>
         </div>
 
-        <dl className="self-start rounded-2xl border border-border bg-card p-6">
+        <div className="self-start rounded-2xl border border-border bg-card p-6">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Quick facts</h3>
-          <div className="mt-4 space-y-4">
+          <dl className="mt-4 space-y-4">
             {facts.map((fact) => (
               <div key={fact.term} className="border-b border-border/60 pb-4 last:border-0 last:pb-0">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{fact.term}</dt>
                 <dd className="mt-1 text-sm font-medium text-foreground">{fact.detail}</dd>
               </div>
             ))}
-          </div>
-        </dl>
+          </dl>
+
+          <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Languages</h3>
+          <dl className="mt-4 space-y-3">
+            {profile.languages.map((entry) => (
+              <div
+                key={entry.language}
+                className="flex items-baseline justify-between gap-3 border-b border-border/60 pb-3 last:border-0 last:pb-0"
+              >
+                <dt className="text-sm font-medium text-foreground">{entry.language}</dt>
+                <dd className="text-right text-sm text-muted-foreground">{entry.level}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </Section>
   )
