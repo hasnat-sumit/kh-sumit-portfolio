@@ -8,6 +8,7 @@ const curriculumSkills = skillGroups.flatMap((group) => group.skills)
 export function EducationSection() {
   return (
     <Section
+      className="container mx-auto"
       id="education"
       kicker="Education"
       title="From power plants to the web"

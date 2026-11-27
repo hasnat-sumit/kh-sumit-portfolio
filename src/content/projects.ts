@@ -13,7 +13,7 @@ export type Project = {
   description: string
   features: string[]
   stack: string[]
-  github: string
+  github?: string
   /** Separate backend repository, when the API lives in its own repo. */
   apiGithub?: string
   live?: string
@@ -21,8 +21,27 @@ export type Project = {
   flagship?: boolean
 }
 
-// Descriptions, features and stacks come from each repository's README and package.json.
+// Keep repository-backed project details grounded in each README and package.json.
 export const projects: Project[] = [
+  {
+    slug: "fixmate",
+    name: "FixMate",
+    tagline: "A simpler way to book trusted repair services",
+    description:
+      "A repair booking platform for smartphones, computers and home appliances. Customers can compare service details and starting prices, then pay after the repair is complete.",
+    features: [
+      "Browse repair services for devices and home appliances",
+      "Compare service details and starting prices",
+      "Pay after the service is complete",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Express", "MongoDB", "Better Auth", "Tiptap", "Cloudinary"],
+    image: {
+      src: "/images/projects/fixmate-preview.png",
+      alt: "FixMate repair booking homepage with a technician repairing an electronic device",
+      width: 1672,
+      height: 941,
+    },
+  },
   {
     slug: "nuclear-journal",
     name: "Nuclear Journal",
@@ -69,30 +88,6 @@ export const projects: Project[] = [
       alt: "Hisab dashboard showing total savings, monthly income, expenses and savings, and two motorbikes with mileage",
       width: 1887,
       height: 878,
-    },
-  },
-  {
-    slug: "studio-space",
-    name: "StudioSpace",
-    tagline: "Book creative spaces by the hour",
-    description:
-      "A peer-to-peer marketplace for booking photo studios, sound stages, podcast rooms, music suites and art workshops by the hour. One account type means every user can both book studios and list their own.",
-    features: [
-      "Search and filter studios by category, price and capacity",
-      "Studio pages with photo carousel, amenities, reviews and availability",
-      "Hourly booking with upfront totals and no double-booking",
-      "Create, update and delete your own listings with photo uploads",
-      "Dashboard with hosting and booking stats, light and dark themes",
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Express", "MongoDB", "Better Auth", "zod"],
-    github: "https://github.com/hasnat-sumit/studio-space",
-    apiGithub: "https://github.com/hasnat-sumit/studio-space-server",
-    live: "https://studio-space-sigma.vercel.app",
-    image: {
-      src: "/images/projects/studio-space.png",
-      alt: "StudioSpace homepage with the headline “Find the perfect space for your next big idea” over a photo of a studio loft",
-      width: 1817,
-      height: 937,
     },
   },
 ]

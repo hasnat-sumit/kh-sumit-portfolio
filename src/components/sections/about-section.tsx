@@ -12,6 +12,7 @@ const facts = [
 export function AboutSection() {
   return (
     <Section
+      className="container mx-auto"
       id="about"
       kicker="About Me"
       title="From nuclear engineering to software"

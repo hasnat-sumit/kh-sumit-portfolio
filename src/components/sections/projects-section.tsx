@@ -20,7 +20,7 @@ export function ProjectsSection() {
       id="projects"
       kicker="Featured Projects"
       title="Things I've built"
-      description="Full-stack applications I designed, built and deployed — from an editorial publishing platform to a personal finance tracker and a studio booking marketplace."
+      description="Projects I designed, built and deployed — from a repair booking platform to an editorial journal and a personal finance tracker."
       headerExtra={
         <a
           href={`${profile.githubUrl}?tab=repositories`}
@@ -48,15 +48,17 @@ export function ProjectsSection() {
 function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-2">
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={linkButton}
-      >
-        GitHub
-        <ArrowUpRightIcon className="size-4" />
-      </a>
+      {project.github ? (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkButton}
+        >
+          GitHub
+          <ArrowUpRightIcon className="size-4" />
+        </a>
+      ) : null}
 
       {project.apiGithub ? (
         <a
