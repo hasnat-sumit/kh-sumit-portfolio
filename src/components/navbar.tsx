@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "cn"
+import { profile } from "@/content/profile"
 import { ThemeToggle } from "./theme-toggle"
 
 const navLinks = [
@@ -39,7 +40,9 @@ export function Navbar() {
           </div>
 
           <a
-            href="#resume"
+            href={profile.resumeUrl ?? "#resume"}
+            target={profile.resumeUrl ? "_blank" : undefined}
+            rel={profile.resumeUrl ? "noopener noreferrer" : undefined}
             className={cn(
               buttonVariants({ variant: "secondary" }),
               "ml-1 h-9 border border-border px-4 text-base font-semibold md:ml-3 md:h-10 text-orange-600"
