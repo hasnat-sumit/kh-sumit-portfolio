@@ -35,6 +35,8 @@ export const projects: Project[] = [
       "Pay after the service is complete",
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Express", "MongoDB", "Better Auth", "Tiptap", "Cloudinary"],
+    github: "https://github.com/hasnat-sumit/fix-mate",
+    live: "https://fix-mate-peach.vercel.app/",
     image: {
       src: "/images/projects/fixmate-preview.png",
       alt: "FixMate repair booking homepage with a technician repairing an electronic device",
